@@ -6,7 +6,7 @@ const epg_link = 'https://www.open-epg.com/files/lithuania3.xml'
 const newsFeeds = [
 	{ source: 'LRT', url: 'https://www.lrt.lt/?rss=' },
 	{ source: 'DELFI', url: 'https://feed.delfi.lt/v2/channel/global-lt?format=rss' },
-	{ source: 'lrytas.lt', url: 'https://www.lrytas.lt/rss' },
+	{ source: 'Lrytas', url: 'https://www.lrytas.lt/rss.xml' },
 	{ source: '15min', url: 'https://www.15min.lt/rss' },
 ]
 
