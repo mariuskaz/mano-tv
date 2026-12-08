@@ -2,7 +2,7 @@ import React, { useState, useEffect, useLayoutEffect } from 'react'
 import './App.css'
 import { channels } from './channels'
 
-const epg_link = 'https://www.open-epg.com/files/lithuania3.xml'
+const epg_link = 'https://www.open-epg.com/files/lithuania.xml'
 const newsFeeds = [
 	{ source: 'LRT', url: 'https://www.lrt.lt/?rss=' },
 	{ source: 'DELFI', url: 'https://feed.delfi.lt/v2/channel/global-lt?format=rss' },
@@ -212,13 +212,18 @@ export default function App() {
 			if (xml.getElementsByTagName('parsererror').length > 0 || xml.getElementsByTagName('programme').length === 0) {
 				throw new Error('EPG response is not a valid TV guide')
 			}
-			localStorage.setItem("epg", text)
+			const channelIds = new Set(channels.map(channel => channel.id))
+			for (const program of Array.from(xml.getElementsByTagName('programme'))) {
+				if (!channelIds.has(program.getAttribute('channel'))) program.remove()
+			}
+			localStorage.setItem("epg", new XMLSerializer().serializeToString(xml))
 			localStorage.setItem("epgSource", epg_link)
 			setSynced(true)
 			setUpdated(false)
 		} catch (err) {
 			console.error("EPG fetch error:", err)
 			setItems(0)
+			setSynced(true)
 		}
   	}
 
@@ -227,7 +232,7 @@ export default function App() {
 
 		const loadGuide = async () => {
 			if (!epgText) {
-				await fetchGuide()
+				if (!synced) await fetchGuide()
 				return
 			}
 
